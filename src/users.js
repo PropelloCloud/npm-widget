@@ -1,0 +1,148 @@
+'use strict'
+
+class users {
+    constructor(api) {
+        this.apiInstance = api;
+        this.baseUrl = this.apiInstance.baseUrl + 'user/';
+    }
+
+    setGetUserUrl(identifier, value) {
+        this.apiInstance.setUrl(this.baseUrl + `get/${identifier}/${value}`);
+    }
+
+    setGetUserLoginUrl(identifier, value) {
+        this.apiInstance.setUrl(this.baseUrl + `login-url/${identifier}/${value}`);
+    }
+
+    setDeleteUserUrl(identifier, value) {
+        this.apiInstance.setUrl(this.baseUrl + `delete/${identifier}/${value}`);
+    }
+
+    setRestoreUserUrl(identifier, value) {
+        this.apiInstance.setUrl(this.baseUrl + `restore/${identifier}/${value}`);
+    }
+
+    setAnonymiseUserUrl(identifier, value) {
+        this.apiInstance.setUrl(this.baseUrl + `anonymise/${identifier}/${value}`);
+    }
+
+    setMakeKnownUserUrl(identifier, value) {
+        this.apiInstance.setUrl(this.baseUrl + `make-known/${identifier}/${value}`);
+    }
+
+    async createUser (user) {
+        this.apiInstance.setUrl(this.baseUrl + 'create');
+
+        return await this.apiInstance.post(user);
+    }
+
+    async createUserWithLogin (user) {
+        this.apiInstance.setUrl(this.baseUrl + 'create/login-url');
+
+        return await this.apiInstance.post(user);
+    }
+
+    async getUserByEmail(email) {
+        this.setGetUserUrl('email', email);
+
+        return await this.apiInstance.post();
+    }
+
+    async getUserByUid(UID) {
+        this.setGetUserUrl('UID', UID);
+
+        return await this.apiInstance.post();
+    }
+
+    async getUserById(Id) {
+        this.setGetUserUrl('id', Id);
+
+        return await this.apiInstance.post();
+    }
+
+    async getUserLoginByEmail(email) {
+        this.setGetUserLoginUrl('email', email);
+
+        return await this.apiInstance.post();
+    }
+
+    async getUserLoginByUid(UID) {
+        this.setGetUserLoginUrl('UID', UID);
+
+        return await this.apiInstance.post();
+    }
+
+    async getUserLoginById(Id) {
+        this.setGetUserLoginUrl('id', Id);
+
+        return await this.apiInstance.post();
+    }
+
+    async deleteUserByEmail(email) {
+        this.setDeleteUserUrl('email', email);
+
+        return await this.apiInstance.delete();
+    }
+
+    async deleteUserByUid(UID) {
+        this.setDeleteUserUrl('UID', UID);
+
+        return await this.apiInstance.delete();
+    }
+
+    async deleteUserById(Id) {
+        this.setDeleteUserUrl('id', Id);
+
+        return await this.apiInstance.delete();
+    }
+
+    async restoreUserByEmail(email) {
+        this.setRestoreUserUrl('email', email);
+
+        return await this.apiInstance.post();
+    }
+
+    async restoreUserByUid(UID) {
+        this.setRestoreUserUrl('UID', UID);
+
+        return await this.apiInstance.post();
+    }
+
+    async restoreUserById(Id) {
+        this.setRestoreUserUrl('id', Id);
+
+        return await this.apiInstance.post();
+    }
+
+    async anonymiseUserByEmail(email) {
+        this.setAnonymiseUserUrl('email', email);
+
+        return await this.apiInstance.post();
+    }
+
+    async anonymiseUserByUid(UID) {
+        this.setAnonymiseUserUrl('UID', UID);
+
+        return await this.apiInstance.post();
+    }
+
+    async anonymiseUserById(Id) {
+        this.setAnonymiseUserUrl('id', Id);
+
+        return await this.apiInstance.post();
+    }
+
+    async makeKnownUserByUid(UID, user) {
+        this.setMakeKnownUserUrl('UID', UID);
+
+        return await this.apiInstance.post();
+    }
+
+    async makeKnownUserById(Id, user) {
+        this.setMakeKnownUserUrl('id', Id);
+
+        return await this.apiInstance.post(user);
+    }
+}
+
+export default users;
