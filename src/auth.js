@@ -1,29 +1,29 @@
 'use strict'
 
-import axios from "axios";
+import config from "../yourperx.config.js";
+import axios from "../node_modules/axios/index.js";
 
 class auth {
+    constructor() {
+        this.axios =  axios.create(config.axios);
+        this.token = null;
+    }
+
     async init(clientSecret, clientId) {
-        this.token = await axios.post(
-            "https://api.yourperx.com/v3/oauth/token",
+        await this.axios.post(
+            `/v3/oauth/token`,
             {
                 client_id: clientId,
                 client_secret: clientSecret,
                 grant_type: 'client_credentials',
-                scope: '*'
-            },
-            {
-                headers: {
-                    "Accept": 'application/json',
-                    "Content-Type": 'application/json',
-                }
+                scope: '*',
             }
         )
         .then((res) => {
-            return res.data.access_token;
+            this.token = res.data.access_token;
         })
         .catch((error) => {
-            return null;
+            console.error(error.message);
         });
     }
 }

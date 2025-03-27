@@ -1,12 +1,15 @@
 'use strict'
 
-import axios from "axios";
+import config from "../yourperx.config.js";
+import axios from "../node_modules/axios/index.js";
 
 class api {
     constructor(bearerToken) {
         this.apiKey = bearerToken;
-        this.baseUrl = "https://api.yourperx.com/v3/";
-        this.url = "https://api.yourperx.com/v3/";
+        this.baseUrl = `/v3/`;
+        this.url = `/v3/`;
+
+        this.axios = axios.create(config.axios);
     }
 
     setUrl(url) {
@@ -16,7 +19,9 @@ class api {
     axiosConfig() {
         return {
             headers: {
-                Authorization: `Bearer ${this.apiKey}`
+                Authorization: `Bearer ${this.apiKey}`,
+                "Accept": '*/*',
+                "Content-Type": 'application/json',
             }
         };
     }
@@ -24,7 +29,7 @@ class api {
     async post(request = {}) {
         let _this = this;
 
-        return axios.post(_this.url, request, _this.axiosConfig())
+        return this.axios.post(_this.url, request, _this.axiosConfig())
             .then((res) => {
                 return (res.status === 200)
                     ? res.data
@@ -38,7 +43,7 @@ class api {
     async delete() {
         let _this = this;
 
-        return axios.delete(_this.url, _this.axiosConfig())
+        return this.axios.delete(_this.url, _this.axiosConfig())
             .then((res) => {
                 return (res.status === 200)
                     ? res.data

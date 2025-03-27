@@ -1,10 +1,10 @@
 'use strict'
 
 import auth from "./auth.js";
-import api from "./api.js"
+import api from "./api.js";
 import users from "./users.js";
 
-class propello {
+class YourPerx {
     initWithBearer(bearerToken) {
         this.api = new api(bearerToken);
         this.users = new users(this.api);
@@ -18,6 +18,12 @@ class propello {
             this.users = new users(this.api);
         }
     }
+
+    async getBearer(clientSecret = null, clientId = null) {
+        await this.init(clientSecret, clientId);
+
+        return auth.token;
+    }
 }
 
-export default new propello();
+export default new YourPerx();
