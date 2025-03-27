@@ -27,7 +27,7 @@ If you are installing directly (as opposed to using the CDN)
 you will need to import the package in order to use it:
 
 ```shell
-import YourPerx from 'yourperx/src/yourperx.js';
+import YourPerx from 'yourperx';
 
 # If we want to make the API globally accessible:
 window.YourPerx = YourPerx;
