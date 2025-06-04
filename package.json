@@ -1,6 +1,6 @@
 {
   "name": "yourperx",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "main": "src/yourperx.js",
   "mode": "production",
   "scripts": {

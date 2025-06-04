@@ -36,6 +36,17 @@ class users {
         return await this.apiInstance.post(user);
     }
 
+    async bulkCreateUser (users, sendEmails) {
+        this.apiInstance.setUrl(this.baseUrl + 'create/bulk');
+
+        let body = {
+            send_activation_email: sendEmails,
+            data: users
+        };
+
+        return await this.apiInstance.post(body);
+    }
+
     async createUserWithLogin (user) {
         this.apiInstance.setUrl(this.baseUrl + 'create/login-url');
 

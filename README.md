@@ -85,6 +85,9 @@ The following methods are currently available:
 // Creates User
 YourPerx.users.createUser((Object) userObject);
 
+// Bulk create users (max 100)
+YourPerx.users.bulkCreateUser((Array) arrayOfUserObjects, (Boolean) sendRegistrationEmails);
+
 // Creates User and returns user login URL
 YourPerx.users.createUserWithLogin((Object) userObject);
 
