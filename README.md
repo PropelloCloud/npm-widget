@@ -92,9 +92,9 @@ YourPerx.users.bulkCreateUser((Array) arrayOfUserObjects, (Boolean) sendRegistra
 YourPerx.users.createUserWithLogin((Object) userObject);
 
 // Returns User Details
-YourPerx.users.getUserByEmail((String) emailAddress);
-YourPerx.users.getUserByUid((String) uniqueId);
-YourPerx.users.getUserById((Number) Id);
+YourPerx.users.getUserByEmail((String) emailAddress, (Object) options);
+YourPerx.users.getUserByUid((String) uniqueId, (Object) options);
+YourPerx.users.getUserById((Number) Id, (Object) options);
 
 // Returns user login URL
 YourPerx.users.getUserLoginByEmail((String) emailAddress);
