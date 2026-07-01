@@ -145,4 +145,16 @@ YourPerx.groups.get((Number) organisationGroupId);
 // Returns all organisation groups (requires organisation-level access)
 YourPerx.groups.list();
 ```
+### Interactions
+
+```javascript
+// Returns a list of interactions for a specific user
+YourPerx.interactions.listByEmail((String) emailAddress, (Object) filters);
+YourPerx.interactions.listByUid((String) uniqueId, (Object) filters);
+YourPerx.interactions.listById((Number) Id, (Object) filters);
+
+// Stores an interaction for a specific user
+YourPerx.interactions.storeByEmail((String) emailAddress, (Object) interaction);
+YourPerx.interactions.storeByUid((String) uniqueId, (Object) interaction);
+YourPerx.interactions.storeById((Number) Id, (Object) interaction);
 ```
