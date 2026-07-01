@@ -154,6 +154,30 @@ class users {
 
         return await this.apiInstance.post(user);
     }
+
+    async list(options = {}) {
+        this.apiInstance.setUrl(this.baseUrl + 'list');
+
+        return await this.apiInstance.post(options);
+    }
+
+    async getRedemptionStatsByEmail(email, options = {}) {
+        this.apiInstance.setUrl(this.baseUrl + `stats/email/${email}`);
+
+        return await this.apiInstance.post(options);
+    }
+
+    async getRedemptionStatsByUid(uid, options = {}) {
+        this.apiInstance.setUrl(this.baseUrl + `stats/UID/${uid}`);
+
+        return await this.apiInstance.post(options);
+    }
+
+    async getRedemptionStatsById(id, options = {}) {
+        this.apiInstance.setUrl(this.baseUrl + `stats/id/${id}`);
+
+        return await this.apiInstance.post(options);
+    }
 }
 
 export default users;

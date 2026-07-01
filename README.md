@@ -119,4 +119,17 @@ YourPerx.users.anonymiseUserById((Number) Id);
 // Retore anonymised user with details
 YourPerx.users.makeKnownUserByUid((String) UniqueId, (Object) userObject)
 YourPerx.users.makeKnownUserById((Number) Id, (Object) userObject)
+// Restore anonymised user with details
+YourPerx.users.makeKnownUserByUid((String) uniqueId, (Object) userObject);
+YourPerx.users.makeKnownUserById((Number) Id, (Object) userObject);
+
+// Returns a paginated list of users
+YourPerx.users.list((Object) options);
+// Available filters: per_page, page, updated_from, updated_to, organisation_group_id
+
+// Returns redemption stats for a user
+YourPerx.users.getRedemptionStatsByEmail((String) emailAddress, (Object) options);
+YourPerx.users.getRedemptionStatsByUid((String) uniqueId, (Object) options);
+YourPerx.users.getRedemptionStatsById((Number) Id, (Object) options);
+```
 ```
