@@ -158,6 +158,17 @@ YourPerx.orders.listUserOrdersByEmail((String) emailAddress, (Object) filters);
 YourPerx.orders.listUserOrdersByUid((String) uniqueId, (Object) filters);
 YourPerx.orders.listUserOrdersById((Number) Id, (Object) filters);
 ```
+
+### Offers
+
+```javascript
+// Returns a list of offers
+YourPerx.offers.list((Object) options);
+
+// Returns a single offer by ID
+YourPerx.offers.get((Number) Id, (Object) options);
+```
+
 ### Interactions
 
 ```javascript

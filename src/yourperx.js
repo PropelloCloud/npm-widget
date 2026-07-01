@@ -5,6 +5,7 @@ import api from "./api.js";
 import users from "./users.js";
 import groups from "./groups.js";
 import orders from "./orders.js";
+import offers from "./offers.js";
 import interactions from "./interactions.js";
 
 class YourPerx {
@@ -13,6 +14,7 @@ class YourPerx {
         this.users = new users(this.api);
         this.groups = new groups(this.api);
         this.orders = new orders(this.api);
+        this.offers = new offers(this.api);
         this.interactions = new interactions(this.api);
     }
 
@@ -24,6 +26,7 @@ class YourPerx {
             this.users = new users(this.api);
             this.groups = new groups(this.api);
             this.orders = new orders(this.api);
+            this.offers = new offers(this.api);
             this.interactions = new interactions(this.api);
         }
     }
