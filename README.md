@@ -132,4 +132,17 @@ YourPerx.users.getRedemptionStatsByEmail((String) emailAddress, (Object) options
 YourPerx.users.getRedemptionStatsByUid((String) uniqueId, (Object) options);
 YourPerx.users.getRedemptionStatsById((Number) Id, (Object) options);
 ```
+
+### Groups
+
+```javascript
+// Returns the current organisation group
+YourPerx.groups.get();
+
+// If your token has organisation or global access, pass the group ID explicitly
+YourPerx.groups.get((Number) organisationGroupId);
+
+// Returns all organisation groups (requires organisation-level access)
+YourPerx.groups.list();
+```
 ```
