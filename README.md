@@ -145,6 +145,19 @@ YourPerx.groups.get((Number) organisationGroupId);
 // Returns all organisation groups (requires organisation-level access)
 YourPerx.groups.list();
 ```
+
+### Orders
+
+```javascript
+// Returns a paginated list of all orders for the group
+YourPerx.orders.listGroupOrders((Object) filters);
+// Available filters: per_page, page, order_created_from, order_created_to, order_status, brand_id, brand_name, organisation_group_id
+
+// Returns orders for a specific user
+YourPerx.orders.listUserOrdersByEmail((String) emailAddress, (Object) filters);
+YourPerx.orders.listUserOrdersByUid((String) uniqueId, (Object) filters);
+YourPerx.orders.listUserOrdersById((Number) Id, (Object) filters);
+```
 ### Interactions
 
 ```javascript
