@@ -3,11 +3,15 @@
 import auth from "./auth.js";
 import api from "./api.js";
 import users from "./users.js";
+import groups from "./groups.js";
+import interactions from "./interactions.js";
 
 class YourPerx {
     initWithBearer(bearerToken) {
         this.api = new api(bearerToken);
         this.users = new users(this.api);
+        this.groups = new groups(this.api);
+        this.interactions = new interactions(this.api);
     }
 
     async init(clientSecret = null, clientId = null) {
@@ -16,6 +20,8 @@ class YourPerx {
         if (auth.token !== null) {
             this.api = new api(auth.token);
             this.users = new users(this.api);
+            this.groups = new groups(this.api);
+            this.interactions = new interactions(this.api);
         }
     }
 
