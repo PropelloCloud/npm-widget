@@ -6,28 +6,28 @@ class orders {
         this.baseUrl = this.apiInstance.baseUrl + 'orders/';
     }
 
-    async listGroupOrders(filters = {}) {
+    async listGroupOrders(options= {}) {
         this.apiInstance.setUrl(this.baseUrl.slice(0, -1));
 
-        return await this.apiInstance.post(filters);
+        return await this.apiInstance.post(options);
     }
 
-    async listUserOrdersByEmail(email, filters = {}) {
+    async listUserOrdersByEmail(email, options = {}) {
         this.apiInstance.setUrl(this.baseUrl + `email/${email}`);
 
-        return await this.apiInstance.post(filters);
+        return await this.apiInstance.post(options);
     }
 
-    async listUserOrdersByUid(uid, filters = {}) {
+    async listUserOrdersByUid(uid, options = {}) {
         this.apiInstance.setUrl(this.baseUrl + `UID/${uid}`);
 
-        return await this.apiInstance.post(filters);
+        return await this.apiInstance.post(options);
     }
 
-    async listUserOrdersById(id, filters = {}) {
+    async listUserOrdersById(id, options = {}) {
         this.apiInstance.setUrl(this.baseUrl + `id/${id}`);
 
-        return await this.apiInstance.post(filters);
+        return await this.apiInstance.post(options);
     }
 }
 

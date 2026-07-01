@@ -119,13 +119,13 @@ YourPerx.users.anonymiseUserById((Number) Id);
 // Retore anonymised user with details
 YourPerx.users.makeKnownUserByUid((String) UniqueId, (Object) userObject)
 YourPerx.users.makeKnownUserById((Number) Id, (Object) userObject)
+
 // Restore anonymised user with details
 YourPerx.users.makeKnownUserByUid((String) uniqueId, (Object) userObject);
 YourPerx.users.makeKnownUserById((Number) Id, (Object) userObject);
 
 // Returns a paginated list of users
 YourPerx.users.list((Object) options);
-// Available filters: per_page, page, updated_from, updated_to, organisation_group_id
 
 // Returns redemption stats for a user
 YourPerx.users.getRedemptionStatsByEmail((String) emailAddress, (Object) options);
@@ -137,9 +137,6 @@ YourPerx.users.getRedemptionStatsById((Number) Id, (Object) options);
 
 ```javascript
 // Returns the current organisation group
-YourPerx.groups.get();
-
-// If your token has organisation or global access, pass the group ID explicitly
 YourPerx.groups.get((Number) organisationGroupId);
 
 // Returns all organisation groups (requires organisation-level access)
@@ -150,13 +147,12 @@ YourPerx.groups.list();
 
 ```javascript
 // Returns a paginated list of all orders for the group
-YourPerx.orders.listGroupOrders((Object) filters);
-// Available filters: per_page, page, order_created_from, order_created_to, order_status, brand_id, brand_name, organisation_group_id
+YourPerx.orders.listGroupOrders((Object) options);
 
 // Returns orders for a specific user
-YourPerx.orders.listUserOrdersByEmail((String) emailAddress, (Object) filters);
-YourPerx.orders.listUserOrdersByUid((String) uniqueId, (Object) filters);
-YourPerx.orders.listUserOrdersById((Number) Id, (Object) filters);
+YourPerx.orders.listUserOrdersByEmail((String) emailAddress, (Object) options);
+YourPerx.orders.listUserOrdersByUid((String) uniqueId, (Object) options);
+YourPerx.orders.listUserOrdersById((Number) Id, (Object) options);
 ```
 
 ### Offers
@@ -173,9 +169,9 @@ YourPerx.offers.get((Number) Id, (Object) options);
 
 ```javascript
 // Returns a list of interactions for a specific user
-YourPerx.interactions.listByEmail((String) emailAddress, (Object) filters);
-YourPerx.interactions.listByUid((String) uniqueId, (Object) filters);
-YourPerx.interactions.listById((Number) Id, (Object) filters);
+YourPerx.interactions.listByEmail((String) emailAddress, (Object) options);
+YourPerx.interactions.listByUid((String) uniqueId, (Object) options);
+YourPerx.interactions.listById((Number) Id, (Object) options);
 
 // Stores an interaction for a specific user
 YourPerx.interactions.storeByEmail((String) emailAddress, (Object) interaction);

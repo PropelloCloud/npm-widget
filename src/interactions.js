@@ -6,22 +6,22 @@ class interactions {
         this.baseUrl = this.apiInstance.baseUrl + 'interactions/';
     }
 
-    async listByEmail(email, filters = {}) {
+    async listByEmail(email, options = {}) {
         this.apiInstance.setUrl(this.baseUrl + `list/email/${email}`);
 
-        return await this.apiInstance.post(filters);
+        return await this.apiInstance.post(options);
     }
 
-    async listByUid(uid, filters = {}) {
+    async listByUid(uid, options = {}) {
         this.apiInstance.setUrl(this.baseUrl + `list/UID/${uid}`);
 
-        return await this.apiInstance.post(filters);
+        return await this.apiInstance.post(options);
     }
 
-    async listById(id, filters = {}) {
+    async listById(id, options = {}) {
         this.apiInstance.setUrl(this.baseUrl + `list/id/${id}`);
 
-        return await this.apiInstance.post(filters);
+        return await this.apiInstance.post(options);
     }
 
     async storeByEmail(email, interaction) {
