@@ -92,9 +92,9 @@ YourPerx.users.bulkCreateUser((Array) arrayOfUserObjects, (Boolean) sendRegistra
 YourPerx.users.createUserWithLogin((Object) userObject);
 
 // Returns User Details
-YourPerx.users.getUserByEmail((String) emailAddress);
-YourPerx.users.getUserByUid((String) uniqueId);
-YourPerx.users.getUserById((Number) Id);
+YourPerx.users.getUserByEmail((String) emailAddress, (Object) options);
+YourPerx.users.getUserByUid((String) uniqueId, (Object) options);
+YourPerx.users.getUserById((Number) Id, (Object) options);
 
 // Returns user login URL
 YourPerx.users.getUserLoginByEmail((String) emailAddress);
@@ -119,4 +119,62 @@ YourPerx.users.anonymiseUserById((Number) Id);
 // Retore anonymised user with details
 YourPerx.users.makeKnownUserByUid((String) UniqueId, (Object) userObject)
 YourPerx.users.makeKnownUserById((Number) Id, (Object) userObject)
+
+// Restore anonymised user with details
+YourPerx.users.makeKnownUserByUid((String) uniqueId, (Object) userObject);
+YourPerx.users.makeKnownUserById((Number) Id, (Object) userObject);
+
+// Returns a paginated list of users
+YourPerx.users.list((Object) options);
+
+// Returns redemption stats for a user
+YourPerx.users.getRedemptionStatsByEmail((String) emailAddress, (Object) options);
+YourPerx.users.getRedemptionStatsByUid((String) uniqueId, (Object) options);
+YourPerx.users.getRedemptionStatsById((Number) Id, (Object) options);
+```
+
+### Groups
+
+```javascript
+// Returns the current organisation group
+YourPerx.groups.get((Number) organisationGroupId);
+
+// Returns all organisation groups (requires organisation-level access)
+YourPerx.groups.list();
+```
+
+### Orders
+
+```javascript
+// Returns a paginated list of all orders for the group
+YourPerx.orders.listGroupOrders((Object) options);
+
+// Returns orders for a specific user
+YourPerx.orders.listUserOrdersByEmail((String) emailAddress, (Object) options);
+YourPerx.orders.listUserOrdersByUid((String) uniqueId, (Object) options);
+YourPerx.orders.listUserOrdersById((Number) Id, (Object) options);
+```
+
+### Offers
+
+```javascript
+// Returns a list of offers
+YourPerx.offers.list((Object) options);
+
+// Returns a single offer by ID
+YourPerx.offers.get((Number) Id, (Object) options);
+```
+
+### Interactions
+
+```javascript
+// Returns a list of interactions for a specific user
+YourPerx.interactions.listByEmail((String) emailAddress, (Object) options);
+YourPerx.interactions.listByUid((String) uniqueId, (Object) options);
+YourPerx.interactions.listById((Number) Id, (Object) options);
+
+// Stores an interaction for a specific user
+YourPerx.interactions.storeByEmail((String) emailAddress, (Object) interaction);
+YourPerx.interactions.storeByUid((String) uniqueId, (Object) interaction);
+YourPerx.interactions.storeById((Number) Id, (Object) interaction);
 ```

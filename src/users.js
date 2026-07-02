@@ -53,22 +53,22 @@ class users {
         return await this.apiInstance.post(user);
     }
 
-    async getUserByEmail(email) {
+    async getUserByEmail(email, options = {}) {
         this.setGetUserUrl('email', email);
 
-        return await this.apiInstance.post();
+        return await this.apiInstance.post(options);
     }
 
-    async getUserByUid(UID) {
+    async getUserByUid(UID, options = {}) {
         this.setGetUserUrl('UID', UID);
 
-        return await this.apiInstance.post();
+        return await this.apiInstance.post(options);
     }
 
-    async getUserById(Id) {
+    async getUserById(Id, options = {}) {
         this.setGetUserUrl('id', Id);
 
-        return await this.apiInstance.post();
+        return await this.apiInstance.post(options);
     }
 
     async getUserLoginByEmail(email) {
@@ -153,6 +153,30 @@ class users {
         this.setMakeKnownUserUrl('id', Id);
 
         return await this.apiInstance.post(user);
+    }
+
+    async list(options = {}) {
+        this.apiInstance.setUrl(this.baseUrl + 'list');
+
+        return await this.apiInstance.post(options);
+    }
+
+    async getRedemptionStatsByEmail(email, options = {}) {
+        this.apiInstance.setUrl(this.baseUrl + `stats/email/${email}`);
+
+        return await this.apiInstance.post(options);
+    }
+
+    async getRedemptionStatsByUid(uid, options = {}) {
+        this.apiInstance.setUrl(this.baseUrl + `stats/UID/${uid}`);
+
+        return await this.apiInstance.post(options);
+    }
+
+    async getRedemptionStatsById(id, options = {}) {
+        this.apiInstance.setUrl(this.baseUrl + `stats/id/${id}`);
+
+        return await this.apiInstance.post(options);
     }
 }
 
